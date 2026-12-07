@@ -3,13 +3,13 @@ import { getCollection } from 'astro:content';
 import BlogCategoryTabs from '../../components/BlogCategoryTabs.astro';
 import PostList from '../../components/PostList.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { SITE_TITLE } from '../../consts';
+import { SITE_OWNER } from '../../consts';
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 ---
-<SiteLayout title={`Blog · ${SITE_TITLE}`} description="技术文章、开发笔记与日常思考。">
+<SiteLayout title={`Blog · ${SITE_OWNER}`} description="技术文章、开发笔记与日常思考。">
   <section class="page-heading blog-page-heading">
     <p class="eyebrow">THOUGHTS / NOTES / WRITING</p>
     <h1>Blog<span class="accent-dot">.</span></h1>

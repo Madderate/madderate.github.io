@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
 import SiteLayout from './SiteLayout.astro';
-import { SITE_TITLE } from '../consts';
+import { SITE_OWNER } from '../consts';
 import { getBlogCategory } from '../data/blogCategories';
 
 type Props = CollectionEntry<'blog'>['data'];
@@ -18,7 +18,7 @@ const {
 } = Astro.props;
 const categoryInfo = getBlogCategory(category);
 ---
-<SiteLayout title={`${title} · ${SITE_TITLE}`} description={description} image={heroImage}>
+<SiteLayout title={`${title} · ${SITE_OWNER}`} description={description} image={heroImage}>
   <article class="article-page">
     <header class="article-header">
       <a class="back-link" href="/blog/">← 所有文章</a>

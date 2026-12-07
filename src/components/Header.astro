@@ -1,5 +1,5 @@
 ---
-import { GITHUB_URL, SITE_TITLE } from '../consts';
+import { GITHUB_URL, SITE_OWNER } from '../consts';
 
 interface Link {
   href: string,
@@ -21,7 +21,7 @@ const isBlogActive = ({href, path}: Link) => pathname === path || pathname.start
 ---
 <header class="site-header">
   <div class="container header-inner">
-    <a class="site-brand" href="/" aria-label={`${SITE_TITLE} 首页`}>{SITE_TITLE}<span aria-hidden="true">.</span></a>
+    <a class="site-brand" href="/" aria-label={`${SITE_OWNER} 首页`}>{SITE_OWNER}<span aria-hidden="true">.</span></a>
     <nav aria-label="主导航" class="header-nav">
       {links.map((link) => {
           const active = link === blog ? isBlogActive(link) : isActive(link.path);

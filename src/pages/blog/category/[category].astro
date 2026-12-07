@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 import BlogCategoryTabs from '../../../components/BlogCategoryTabs.astro';
 import PostList from '../../../components/PostList.astro';
-import { SITE_TITLE } from '../../../consts';
+import { SITE_OWNER } from '../../../consts';
 import { BLOG_CATEGORIES, type BlogCategory } from '../../../data/blogCategories';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 
@@ -25,7 +25,7 @@ const posts = (await getCollection('blog', ({ data }) => data.category === categ
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 ---
-<SiteLayout title={`${label} · ${SITE_TITLE}`} description={description}>
+<SiteLayout title={`${label} · ${SITE_OWNER}`} description={description}>
   <section class="page-heading blog-page-heading">
     <p class="eyebrow">BLOG / CATEGORY</p>
     <h1>{label}<span class="accent-dot">.</span></h1>

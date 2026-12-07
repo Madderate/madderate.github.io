@@ -1,21 +1,56 @@
 ---
-import SiteLayout from '../layouts/SiteLayout.astro';
-import { GITHUB_URL, SITE_TITLE } from '../consts';
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { GITHUB_URL, SITE_OWNER } from "../consts";
 ---
-<SiteLayout title={`About · ${SITE_TITLE}`} description="关于 Madderate：开发、开源与技术探索。">
+
+<SiteLayout
+  title={`About · ${SITE_OWNER}`}
+  description="关于 Madderate：开发、开源与技术探索。"
+>
   <section class="page-heading">
     <p class="eyebrow">ABOUT / HELLO THERE</p>
-    <h1>About<span class="accent-dot">.</span></h1>
+    <h1>
+      About<span class="accent-dot">.</span>
+    </h1>
     <p>一些关于我，以及这个网站的事情。</p>
   </section>
   <div class="prose about-content">
     <h2>你好 👋</h2>
-    <p>我是 Madderate，一名喜欢动手构建软件、研究技术细节的开发者。</p>
-    <p>这个网站主要分享自己的生活感悟以及保险方面学到的知识，偶尔也会更新一些自己对目前新技术的看法。我希望用简单的方式记录实践经验，而不是堆砌复杂的页面效果。</p>
-    <p>可以见<a href="/blog/whoami/">这篇文章 ↗</a>获取关于我的详细介绍！</p>
+    <p>
+      我是 Madderate，一名喜欢动手构建软件、研究技术细节的开发者，也是友邦的保险代理人。
+    </p>
+    <p>我的爱好有这些：</p>
+    <ul>
+      <li>唱歌🎤</li>
+      <li>鼓🥁</li>
+      <li>电子游戏🎮（主要是明日方舟）</li>
+      <li>台球🎱</li>
+      <li>网球🎾</li>
+      <li>篮球🏀</li>
+      <li>乒乓球🏓</li>
+      <li>羽毛球🏸</li>
+      <li>电影🎬</li>
+      <li>桌游（目前参与的比较少）</li>
+      <li>……</li>
+    </ul>
+    <p>
+      这个网站主要分享自己的生活感悟以及保险、开发方面学到的知识，偶尔也会更新一些自己对目前新技术的看法。我希望用简单的方式记录实践经验，而不是堆砌复杂的页面效果。
+    </p>
+    <p>
+      可以见<a href="/blog/whoami/">这篇文章 ↗</a>获取关于我的详细介绍！
+    </p>
     <h2>这个网站</h2>
-    <p>本站使用 Astro 构建，文章通过 Markdown / MDX 管理，发布在 GitHub Pages 上。</p>
+    <p>
+      本站使用 Astro 构建，文章通过 Markdown / MDX 管理，发布在 GitHub Pages
+      上。
+    </p>
     <h2>联系我</h2>
-    <p>你可以在 <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub ↗</a> 找到我的项目和其他公开信息。</p>
+    <p>
+      你可以在{" "}
+      <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+        GitHub ↗
+      </a>{" "}
+      找到我的项目和其他公开信息。
+    </p>
   </div>
 </SiteLayout>
