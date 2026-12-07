@@ -1,0 +1,17 @@
+/* About 页面分类列表 */
+.about-content .category-list a {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.about-content .category-list a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.about-content .category-list a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 2px;
+}

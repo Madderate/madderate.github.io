@@ -1,56 +1,43 @@
 ---
-import SiteLayout from "../layouts/SiteLayout.astro";
-import { GITHUB_URL, SITE_OWNER } from "../consts";
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { GITHUB_URL, SITE_OWNER } from '../consts';
+import '../styles/pages/about.css';
+import { BLOG_CATEGORIES } from '../data/blogCategories';
 ---
 
 <SiteLayout
   title={`About · ${SITE_OWNER}`}
-  description="关于 Madderate：开发、开源与技术探索。"
+  description={`关于 ${SITE_OWNER}：一名热爱软件开发与技术探索的保险代理人。分享技术、保险知识与生活思考。`}
 >
   <section class="page-heading">
     <p class="eyebrow">ABOUT / HELLO THERE</p>
-    <h1>
-      About<span class="accent-dot">.</span>
-    </h1>
-    <p>一些关于我，以及这个网站的事情。</p>
+    <h1>About<span class="accent-dot">.</span></h1>
+    <p>一些关于我，以及这个网站的介绍。</p>
   </section>
   <div class="prose about-content">
     <h2>你好 👋</h2>
-    <p>
-      我是 Madderate，一名喜欢动手构建软件、研究技术细节的开发者，也是友邦的保险代理人。
-    </p>
-    <p>我的爱好有这些：</p>
-    <ul>
-      <li>唱歌🎤</li>
-      <li>鼓🥁</li>
-      <li>电子游戏🎮（主要是明日方舟）</li>
-      <li>台球🎱</li>
-      <li>网球🎾</li>
-      <li>篮球🏀</li>
-      <li>乒乓球🏓</li>
-      <li>羽毛球🏸</li>
-      <li>电影🎬</li>
-      <li>桌游（目前参与的比较少）</li>
-      <li>……</li>
-    </ul>
-    <p>
-      这个网站主要分享自己的生活感悟以及保险、开发方面学到的知识，偶尔也会更新一些自己对目前新技术的看法。我希望用简单的方式记录实践经验，而不是堆砌复杂的页面效果。
-    </p>
-    <p>
-      可以见<a href="/blog/whoami/">这篇文章 ↗</a>获取关于我的详细介绍！
-    </p>
-    <h2>这个网站</h2>
-    <p>
-      本站使用 Astro 构建，文章通过 Markdown / MDX 管理，发布在 GitHub Pages
-      上。
-    </p>
+    <p>我是 {SITE_OWNER}，一名喜欢动手构建软件、研究技术细节的开发者，目前是友邦的保险代理人。</p>
+    <p>软件开发和保险看起来是两个相距很远的领域，但它们都有值得我深入研究的东西。我喜欢弄清楚一件事背后的逻辑，也享受从发现问题到解决问题的过程。</p>
+    <p>过去从事软件开发时，我更多是在解决具体的业务和技术问题；而现在从事保险工作，我希望能将自己的专业能力直接用于帮助更多人理解风险、规划保障。这也是我选择进入保险行业的重要原因之一。</p>
+    <h3>兴趣爱好</h3>
+    <p>当然，生活不只有工作和技术。</p>
+    <p>我喜欢音乐，平时会唱歌 🎤、打鼓 🥁；也喜欢电子游戏 🎮。主推明日方舟和各种音游，偶尔也会玩一些 Steam 上的游戏和朋友联机一下。</p>
+    <p>运动方面喜欢台球 🎱、网球 🎾、篮球 🏀、乒乓球 🏓 和羽毛球 🏸。跑步 🏃、游泳 🏊 之类的有氧运动我也喜欢，而且打算将慢跑变成日常的必练项目之一（减一减体脂）。</p>
+    <p>我也喜欢看电影 🎬，偶尔会和朋友玩玩桌游。总之兴趣不少，水平各异。重在参与，享受过程～</p>
+    <p>如果想更详细地了解我，可以看看{" "}<a href="/blog/whoami/">这篇文章 ↗</a>{" "}～</p>
+    <h2>关于这个网站</h2>
+    <p>这个网站主要分享自己的生活感悟以及保险、开发方面学到的知识，偶尔也会更新一些自己对目前新技术的看法。内容主要分成这三块：</p>
+    <ul class="category-list">
+      {BLOG_CATEGORIES.map((category)=> (
+        <li>
+          <a href={`/blog/category/${category.slug}/`}>{category.label}</a>：{category.description}
+        </li>
+      ))}
+   </ul>
+    <p>这里既是我整理知识、记录思考的地方，也希望其中的内容能给屏幕那端的你带来启发。欢迎交流不同的观点和想法！</p>
+    <p>本站使用 Astro 构建，文章通过 Markdown / MDX 管理，发布在 GitHub Pages 上。</p>
     <h2>联系我</h2>
-    <p>
-      你可以在{" "}
-      <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-        GitHub ↗
-      </a>{" "}
-      找到我的项目和其他公开信息。
-    </p>
+    <p>你可以在{" "}<a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub ↗</a>{" "}找到我的项目和其他公开信息。</p>
+    <p>感谢你来到这里🙏，希望这里的内容能让你有所触动、有所启发。</p>
   </div>
 </SiteLayout>
