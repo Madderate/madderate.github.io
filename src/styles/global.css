@@ -371,16 +371,6 @@ p {
   padding: 19px 0;
 }
 
-.post-item,
-.project-item {
-  border-bottom: 1px solid var(--line);
-}
-
-.post-item:first-child,
-.project-item:first-child {
-  border-top: 1px solid var(--line);
-}
-
 .post-link {
   display: flex;
   gap: 24px;
